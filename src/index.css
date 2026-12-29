@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Chart series (validated default palette, light surface) */
+  --color-revenue: #257de0;
+  --color-profit: #00a888;
+  --color-loss: #ec4647;
+
+  /* Status: always paired with an icon and a label, never colour alone */
+  --color-adjusted: #b45309;
+  --color-adjusted-soft: #fef3c7;
+  --color-conflict: #be123c;
+  --color-conflict-soft: #ffe4e6;
+  --color-missing: #94a3b8;
+  --color-missing-soft: #f1f5f9;
+  --color-revised: #334155;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-slate-50 font-sans text-slate-900 antialiased;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue-600;
+  }
+}
+
+/* Recharts draws its own focus box on the SVG wrapper; ours is enough. */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+/* Brief highlight when jumping to an issue card or filing row. */
+.reveal-highlight {
+  animation: reveal 2.2s ease-out;
+}
+@keyframes reveal {
+  0%,
+  35% {
+    box-shadow: 0 0 0 3px rgb(37 125 224 / 0.45);
+    background-color: rgb(239 246 255);
+  }
+  100% {
+    box-shadow: 0 0 0 3px rgb(37 125 224 / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-highlight {
+    animation-duration: 0.01s;
+    outline: 3px solid rgb(37 125 224 / 0.6);
+  }
+}
+
+/* Nine year labels share about 250px on a 375px phone: a size smaller keeps a clear gap between them. */
+@media (max-width: 420px) {
+  #financials .recharts-cartesian-axis-tick-value {
+    font-size: 11px;
+  }
+}
